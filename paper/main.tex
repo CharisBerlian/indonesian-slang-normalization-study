@@ -10,6 +10,7 @@
 \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
 \usepackage[hidelinks]{hyperref}
 \begin{document}
+\raggedbottom
 
 \title{Dictionary-Based Slang Normalization for Indonesian Sentiment Classification: A Controlled Comparison}
 \author{\IEEEauthorblockN{Charis Theophilus Berlian}
@@ -33,8 +34,6 @@ The author acknowledges the creators and maintainers of the resources used in th
 The Kamus Alay dictionary and IndoBERT base model are available at \url{https://github.com/nasalsabila/kamus-alay} and \url{https://huggingface.co/indobenchmark/indobert-base-p1}, respectively. The exact revisions and source checksums used are documented in the supplement and reproducibility package.
 
 Study code, configurations, aggregate results, and reproduction instructions are publicly available at \url{https://github.com/CharisBerlian/indonesian-slang-normalization-study}. Exact resource revisions and file checksums are included in the versioned review package.
-% Balance the remaining references across the final page's two columns.
-\IEEEtriggeratref{10}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

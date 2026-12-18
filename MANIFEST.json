@@ -224,8 +224,8 @@
     },
     {
       "path": "paper/main.tex",
-      "bytes": 2017,
-      "sha256": "a66d497c99b250bb8d918f15b95cea81cb7611b56f7ebc1ad02b5505c37880c8"
+      "bytes": 1936,
+      "sha256": "52cc8243c1ad15900fb36b326ddc25dd71e959135077f087a61edc4946583221"
     },
     {
       "path": "paper/supplement.tex",
@@ -269,13 +269,13 @@
     },
     {
       "path": "paper/sections/methodology.tex",
-      "bytes": 13777,
-      "sha256": "ad20408cb2f83c97193b087d2aaf4107627734151c9766f849a0223bf28cda68"
+      "bytes": 13901,
+      "sha256": "74a67b001f21d8637f645497958d50df219b1d26fe5d4cc88a3f45f14a94510f"
     },
     {
       "path": "paper/sections/results.tex",
-      "bytes": 10958,
-      "sha256": "8bb8e8ba5750aa802b4456469e76831a82e027075587bb757580c84dd98af277"
+      "bytes": 11092,
+      "sha256": "d48c160e8006fa16edf283730d6e56b8aaf56b23b8a0ae34d38b2c49fa4440a2"
     },
     {
       "path": "paper/figures/create_normalization_effects.py",
@@ -309,8 +309,8 @@
     },
     {
       "path": "output/pdf/indonesian_slang_sentiment_full_study.pdf",
-      "bytes": 362296,
-      "sha256": "a1f8e59141cf0d3f014437a48d99c7374c69efb0f16a9aa04792e78fcd220288"
+      "bytes": 361714,
+      "sha256": "60b3003167a40273916caa9a6e7728a4851f643e84f2890223e013a5646c8608"
     },
     {
       "path": "output/pdf/indonesian_slang_sentiment_supplement.pdf",

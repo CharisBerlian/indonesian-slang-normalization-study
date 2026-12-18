@@ -3,70 +3,56 @@
 
 \subsection{Matched-Pipeline Performance}
 
-Table~\ref{tab:conditions} shows all four training/input cells and the matched-pipeline effects with intervals.
-
-\begin{table}[!t]
+\par\noindent\begin{minipage}[t]{\columnwidth}
+\hspace*{1em}Table~\ref{tab:conditions} shows all four training/input cells and the matched-pipeline effects with intervals.\par\medskip
+\makeatletter\def\@captype{table}\makeatother
 \caption{Held-Out Macro-F1 and Matched-Pipeline Effects}
 \label{tab:conditions}\label{tab:main-results}
 \centering\small
-\renewcommand{\arraystretch}{1.14}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|C{.15\columnwidth}|C{.249\columnwidth}|C{.249\columnwidth}|C{.249\columnwidth}|}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{2pt}
+\newcommand{\scorestack}[1]{$\vcenter{\hbox{#1}}$}
+\begin{tabular}{|l|c|c|c|c|c|}
 \hline
-\multicolumn{4}{|c|}{\textbf{PRDECT-ID}} \\
+\textbf{Model} & $O/O$ & $O/N$ & $N/O$ & $N/N$ & \textbf{$\Delta$ and 95\% CI} \\
 \hline
-\textbf{\shortstack{Train/\\input}} & \textbf{Word SVM} & \textbf{\shortstack{Character\\SVM}} & \textbf{IndoBERT} \\
+\multicolumn{6}{|c|}{\textbf{PRDECT-ID}} \\
 \hline
-$O/O$ & 0.9570 & 0.9595 & 0.9844 \\
+Word SVM & 0.9570 & 0.9583 & 0.9369 & 0.9646 & \scorestack{\shortstack{\strut +0.0076\\\strut [$-$0.0013, +0.0177]}} \\
 \hline
-$O/N$ & 0.9583 & 0.9646 & 0.9836 \\
+\scorestack{\shortstack[l]{Character\\SVM}} & 0.9595 & 0.9646 & 0.9495 & 0.9608 & \scorestack{\shortstack{\strut +0.0013\\\strut [$-$0.0076, +0.0101]}} \\
 \hline
-$N/O$ & 0.9369 & 0.9495 & 0.9810 \\
+IndoBERT & 0.9844 & 0.9836 & 0.9810 & 0.9810 & \scorestack{\shortstack{\strut $-$0.0034\\\strut [$-$0.0097, +0.0025]}} \\
 \hline
-$N/N$ & 0.9646 & 0.9608 & 0.9810 \\
+\multicolumn{6}{|c|}{\textbf{SmSA}} \\
 \hline
-$\Delta$ & +0.0076 & +0.0013 & $-$0.0034 \\
+Word SVM & 0.7350 & 0.7366 & 0.7358 & 0.7414 & \scorestack{\shortstack{\strut +0.0064\\\strut [$-$0.0135, +0.0297]}} \\
 \hline
-95\% CI & \shortstack{\strut[$-$0.0013,\\\strut +0.0177]} & \shortstack{\strut[$-$0.0076,\\\strut +0.0101]} & \shortstack{\strut[$-$0.0097,\\\strut +0.0025]} \\
+\scorestack{\shortstack[l]{Character\\SVM}} & 0.7214 & 0.7244 & 0.7342 & 0.7317 & \scorestack{\shortstack{\strut +0.0103\\\strut [$-$0.0046, +0.0267]}} \\
 \hline
-\multicolumn{4}{|c|}{\textbf{SmSA}} \\
-\hline
-\textbf{\shortstack{Train/\\input}} & \textbf{Word SVM} & \textbf{\shortstack{Character\\SVM}} & \textbf{IndoBERT} \\
-\hline
-$O/O$ & 0.7350 & 0.7214 & 0.8830 \\
-\hline
-$O/N$ & 0.7366 & 0.7244 & 0.8836 \\
-\hline
-$N/O$ & 0.7358 & 0.7342 & 0.9055 \\
-\hline
-$N/N$ & 0.7414 & 0.7317 & 0.9032 \\
-\hline
-$\Delta$ & +0.0064 & +0.0103 & +0.0202 \\
-\hline
-95\% CI & \shortstack{\strut[$-$0.0135,\\\strut +0.0297]} & \shortstack{\strut[$-$0.0046,\\\strut +0.0267]} & \shortstack{\strut[+0.0037,\\\strut +0.0381]} \\
+IndoBERT & 0.8830 & 0.8836 & 0.9055 & 0.9032 & \scorestack{\shortstack{\strut +0.0202\\\strut [+0.0037, +0.0381]}} \\
 \hline
 \end{tabular}
 \par\vspace{3pt}\raggedright\small Training condition precedes evaluation input; $\Delta=N/N-O/O$. IndoBERT scores average three paired seeds. Intervals are nominal 95\% paired group-bootstrap intervals conditional on fitted models.
-\end{table}
+\end{minipage}
+\par\medskip
 
-On PRDECT-ID, the word SVM gained 0.0076 macro-F1, the character SVM gained 0.0013, and mean IndoBERT fell by 0.0034; all three nominal intervals include zero. On SmSA, the word and character SVM effects were 0.0064 and 0.0103, respectively, with intervals spanning zero. Mean IndoBERT improved by 0.0202, with an interval of [0.0037, 0.0381]. Although this interval is above zero, its lower bound is below the pre experiment practical threshold of 0.01. Thus none of the six intervals supports a gain exceeding that threshold under the specified rule. Fig.~\ref{fig:effects} displays these estimates and intervals.
+On PRDECT-ID, the word SVM gained 0.0076 macro-F1, the character SVM gained 0.0013, and mean IndoBERT fell by 0.0034; all three nominal intervals include zero. On SmSA, the word and character SVM effects were 0.0064 and 0.0103, respectively, with intervals spanning zero. Mean IndoBERT improved by 0.0202, with an interval of [0.0037, 0.0381]. Although this interval is above zero, its lower bound is below the pre experiment practical threshold of 0.01. Thus none of the six intervals supports a gain exceeding that threshold under the specified rule.
 
-\begin{figure}[!t]
+The paired standard deviations of the three IndoBERT effects were 0.0090 for PRDECT-ID and 0.0088 for SmSA. Supplementary Table S1 gives the seed specific scores and differences. These describe training variation separately from the conditional test-sample intervals defined in Section~\ref{sec:methodology}.
+
+\par\smallskip\noindent\begin{minipage}[t]{\columnwidth}
+\hspace*{1em}Fig.~\ref{fig:effects} displays the matched-pipeline effects and their intervals.\par\medskip
+\makeatletter\def\@captype{figure}\makeatother
 \centering
 \includegraphics[width=\columnwidth]{figures/normalization_effects.pdf}
 \caption{Normalization effects by dataset and model. Points show normalized minus original pipeline macro-F1; bars show nominal 95\% paired group-bootstrap intervals conditional on fitted models. Dashed lines mark the investigator-selected $\pm0.01$ reference margin.}
 \label{fig:effects}
-\end{figure}
-
-
-
-The paired standard deviations of the three IndoBERT effects were 0.0090 for PRDECT-ID and 0.0088 for SmSA. Supplementary Table S1 gives the seed specific scores and differences. These describe training variation separately from the conditional test-sample intervals defined in Section~\ref{sec:methodology}.
+\end{minipage}\par\medskip
 
 \subsection{Direct Representation Contrasts}
-Table~\ref{tab:contrasts} reports the four predefined differences between normalization effects. All four intervals include zero. In particular, the apparently larger SmSA IndoBERT effect does not by itself establish that its normalization effect differs from the word SVM's effect.
-
-\par\medskip\noindent
-\begin{minipage}{\columnwidth}
+\noindent\begin{minipage}[t]{\columnwidth}
+\hspace*{1em}Table~\ref{tab:contrasts} reports the four predefined differences between normalization effects.\par\medskip
 \makeatletter\def\@captype{table}\makeatother
 \caption{Direct Contrasts Between Normalization Effects}
 \label{tab:contrasts}
@@ -87,8 +73,9 @@ SmSA & $D_{w,b}$ & $-$0.0138 & [$-$0.0384, +0.0105] \\
 \hline
 \end{tabular}
 \par\vspace{3pt}\raggedright\small $D_{w,c}$ and $D_{w,b}$ subtract character-SVM and IndoBERT effects, respectively, from the word-SVM effect. Intervals use the paired bootstrap defined in Section~\ref{sec:methodology}.
-\end{minipage}
-\par\medskip
+\end{minipage}\par\medskip
+
+All four intervals include zero. In particular, the apparently larger SmSA IndoBERT effect does not by itself establish that its normalization effect differs from the word SVM's effect.
 
 \subsection{Coverage, Class, and Fixed-Model Diagnostics}
 The normalizer made 1,527 replacements in PRDECT-ID and 121 in SmSA, changing 489 of 793 and 97 of 500 test reviews, respectively. Changed SmSA reviews comprised 52 negative, 30 positive, and 15 neutral examples. All text-changed reviews also had different word-token sequences and truncated BERT token IDs. Post hoc vector-change counts are reported in the supplement; some text changes left word TF-IDF vectors unchanged. These are operational matches and representation changes, not verified slang prevalence.

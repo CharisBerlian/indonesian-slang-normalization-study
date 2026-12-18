@@ -3,9 +3,11 @@
 \subsection{Datasets and Partitioning}
 PRDECT-ID contains 5,400 Indonesian Tokopedia product reviews across 29 categories, labeled positive or negative~\cite{sutoyo2022}. SmSA contains online comments and reviews with positive, negative, and neutral labels; its released train, validation, and test sets contain 11,000, 1,260, and 500 examples, respectively~\cite{wilie2020}. These are release sizes, not final sample counts. Only review text was used as input; ratings, emotion labels, and product metadata were excluded. SmSA's baseline uses its released, already preprocessed text without additional slang normalization.
 
-The audit removed 112 canonical duplicates from PRDECT-ID and 81 from SmSA's training partition; no invalid records or conflicting original label groups were found. Records sharing canonical or normalized text were kept within one partition, forming the shared splits in stage 1 of Fig.~\ref{fig:workflow}. PRDECT-ID used approximately 70/15/15 group partitions, while SmSA retained its official assignments and unchanged validation membership. Table~\ref{tab:audited-data} gives retained counts; Supplementary Table S4 reports class support. No canonical original or normalized text crosses partitions. The deterministic audit and assignment rules are detailed in subsection F.
+The audit removed 112 canonical duplicates from PRDECT-ID and 81 from SmSA's training partition; no invalid records or conflicting original label groups were found. Records sharing canonical or normalized text were kept within one partition. PRDECT-ID used approximately 70/15/15 group partitions, while SmSA retained its official assignments and unchanged validation membership. No canonical original or normalized text crosses partitions. Subsection F details the audit and assignment rules.
 
-\begin{table}[!ht]
+\par\noindent\begin{minipage}[t]{\columnwidth}
+\hspace*{1em}Table~\ref{tab:audited-data} gives retained counts; Supplementary Table S4 reports class support.\par\medskip
+\makeatletter\def\@captype{table}\makeatother
 \caption{Audited Dataset Partitions}
 \label{tab:audited-data}
 \centering\small
@@ -21,21 +23,25 @@ PRDECT-ID & 3,702 & 793 & 793 \\
 SmSA & 10,919 & 1,260 & 500 \\
 \hline
 \end{tabular}
-\end{table}
+\end{minipage}\par\medskip
 
-Using the audited partitions described above, this study compares two versions of the same reviews: minimally cleaned text ($O$) and dictionary normalized text ($N$). As shown in Fig.~\ref{fig:workflow}, word based SVM, character based SVM, and IndoBERT are trained separately for each version, with model selection based only on validation performance. The selected models are evaluated on the same held out reviews in two ways: comparing the original and normalized training pipelines, and changing the input while keeping each model fixed. These comparisons assess normalization benefits and identify errors corrected or introduced by input substitution. Stages 1 - 5 correspond to subsections A--E; the following subsections explain how the two input conditions and evaluation branches are implemented.
-
-\begin{figure}[!t]
+\noindent\begin{minipage}[t]{\columnwidth}
+\hspace*{1em}Fig.~\ref{fig:workflow} maps stages 1--5 to subsections A--E.\par\medskip
+\makeatletter\def\@captype{figure}\makeatother
 \centering
 \includegraphics[width=\columnwidth]{figures/proposed_workflow.pdf}
 \caption{Study workflow. A fixed dictionary informs the grouping audit before splits are frozen. The selected models feed two evaluation branches on the same test reviews: matched pipelines (stage 4) and fixed model input switches (stage 5). In $O/N$ notation, training condition precedes evaluation input.}
 \label{fig:workflow}
-\end{figure}
+\end{minipage}\par\medskip
+
+Using the audited partitions described above, this study compares two versions of the same reviews: minimally cleaned text ($O$) and dictionary normalized text ($N$). Word based SVM, character based SVM, and IndoBERT are trained separately for each version, with model selection based only on validation performance. The selected models are evaluated on the same held out reviews in two ways: comparing the original and normalized training pipelines, and changing the input while keeping each model fixed. These comparisons assess normalization benefits and identify errors corrected or introduced by input substitution. The following subsections explain how the two input conditions and evaluation branches are implemented.
 
 \subsection{Preprocessing and Dictionary Normalization}
 The second stage in Fig.~\ref{fig:workflow} generates two input conditions. Let $O(x)$ represent minimal cleaning: Unicode NFC normalization, whitespace trimming, and collapsing. Let $N(x)$ represent the application of a dictionary-based substitution once to $O(x)$. Both conditions preserve punctuation, emojis, and negation markers. Neither involves stemming, stop-word removal, edit-distance-based correction, or other spelling transformations.
 
-The normalizer utilizes a fixed version of an Indonesian colloquial dictionary (Kamus Alay), linked to the Colloquial Indonesian Lexicon~\cite{salsabila2018}. Dictionary keys and values undergo NFC normalization, case folding, and whitespace cleaning. Eligible keys consist of single tokens composed of Unicode letters or decimal digits; substitution values may contain multiple words. Empty substitutions and keys with multiple, distinct formal equivalents are excluded. Identity mappings are not counted as changes. The matching process is case-insensitive for complete, maximal tokens consisting of letters or digits, leaving non-matching text and surrounding symbols unchanged. Substitutions employ the stored formal value and are not subject to further processing within the same operation.
+The normalizer utilizes a fixed version of an Indonesian colloquial dictionary (Kamus Alay), linked to the Colloquial Indonesian Lexicon~\cite{salsabila2018}. Dictionary keys and values undergo NFC normalization, case folding, and whitespace cleaning. Eligible keys consist of single tokens composed of Unicode letters or decimal digits; substitution values may contain multiple words. Empty substitutions and keys with multiple, distinct formal equivalents are excluded.
+
+Identity mappings are not counted as changes. The matching process is case-insensitive for complete, maximal tokens consisting of letters or digits, leaving non-matching text and surrounding symbols unchanged. Substitutions employ the stored formal value and are not subject to further processing within the same operation.
 
 The fixed dictionary snapshot contains 15,006 entries. Restricting keys to Unicode letters and decimal digits yields 4,202 unique, eligible keys. Of these, 71 keys with conflicting substitutions were skipped, leaving 4,131 active mappings. The substitution logs record the tokens, substitutions, and locations. There are four normalized collision groups identified in PRDECT-ID and one in SmSA; none of these involve conflicting labels. The policy was verified using constructed examples, without manual inspection of test reviews, and was fixed prior to evaluation.
 
